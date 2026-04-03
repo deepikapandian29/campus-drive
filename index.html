@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Drive Students</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* CSS Selectors for odd/even rows */
+        tr:nth-child(odd) {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #d9edf7;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Campus Drive Students</h2>
+
+<table id="studentTable">
+    <tr>
+        <th>Name</th>
+        <th>Company</th>
+    </tr>
+    <tr>
+        <td>Arun</td>
+        <td>TCS</td>
+    </tr>
+    <tr>
+        <td>Meena</td>
+        <td>Infosys</td>
+    </tr>
+</table>
+
+<br>
+
+<h3>Add New Student</h3>
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="company" placeholder="Enter Company">
+<button onclick="addStudent()">Add</button>
+
+<br><br>
+
+<button onclick="loadStudents()">Load More Students (AJAX)</button>
+
+<script>
+    // Function to add student dynamically
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let company = document.getElementById("company").value;
+
+        if(name === "" || company === "") {
+            alert("Please enter both fields");
+            return;
+        }
+
+        let table = document.getElementById("studentTable");
+
+        let row = table.insertRow(-1);
+        let cell1 = row.insertCell(0);
+        let cell2 = row.insertCell(1);
+
+        cell1.innerHTML = name;
+        cell2.innerHTML = company;
+
+        document.getElementById("name").value = "";
+        document.getElementById("company").value = "";
+    }
+
+    // AJAX (Fetch API) to load JSON data
+    function loadStudents() {
+        fetch("students.json")
+            .then(response => response.json())
+            .then(data => {
+                let table = document.getElementById("studentTable");
+
+                data.forEach(student => {
+                    let row = table.insertRow(-1);
+                    row.insertCell(0).innerHTML = student.name;
+                    row.insertCell(1).innerHTML = student.company;
+                });
+            })
+            .catch(error => console.log("Error:", error));
+    }
+</script>
+
+</body>
+</html>
